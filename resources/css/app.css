@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.css";
+
+/* Cairo Font - Fully Localized */
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Primary Midnight Palette */
+  --color-midnight-50: #f8fafc;
+  --color-midnight-100: #f1f5f9;
+  --color-midnight-800: #1e293b;
+  --color-midnight-900: #0f172a;
+  --color-midnight-950: #020617;
+  
+  /* Luxury Gold Accent */
+  --color-gold-500: #d4af37;
+  --color-gold-600: #bd965b;
+  --color-gold-700: #a3814b;
+  
+  /* Tailor Design tokens */
+  --color-tailor-bg: #FDFDFC;
+  --color-tailor-surface: #ffffff;
+  --color-tailor-text: #1b1b18;
+  --color-tailor-accent: var(--color-gold-600);
+}
+
+@layer base {
+    @font-face {
+        font-family: 'Cairo';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/cairo.woff2') format('woff2');
+    }
+}
+
+@layer utilities {
+    .glass-card {
+        background-color: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        border-radius: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .glass-card:hover {
+        background-color: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+    }
+
+    .luxury-sidebar {
+        background: linear-gradient(180deg, #1b1b18 0%, #0a0a0a 100%);
+    }
+    
+    .gold-glow {
+        box-shadow: 0 0 15px rgba(189, 150, 91, 0.3);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #dbdbd7;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #bd965b;
+}
+
+body {
+    background: #fdfdfc;
+    color: #1b1b18;
+    background-image: 
+        radial-gradient(at 0% 0%, #f1f5f9 0, transparent 50%), 
+        radial-gradient(at 100% 0%, #fff7ed 0, transparent 50%);
+    min-height: 100vh;
+}
